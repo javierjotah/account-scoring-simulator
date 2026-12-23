@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Account Scoring Simulator: the documents rail, the top bar and the main area. From the Account Scoring Simulator, built by
+     Javier J. Hernandez. The look is the Comp Plan Simulator's own two style sheets, copied unchanged; sim.css holds
+     only what this simulator adds. Every word a visitor reads is in js/copy.js. -->
+<title>Account Scoring Simulator</title>
+<!-- What a machine reads. The description is the search snippet. Open Graph is what LinkedIn, Slack and mail clients
+     show when the link is shared; the image is the phone page's audit card for Cindervale Security. The JSON-LD holds
+     the longer description a snippet would cut. Every line here describes the page and nothing else. -->
+<meta name="description" content="A quarter at a fictional SaaS company, replayed week by week from a real AI agent's recorded run and scored with BRIEF, an account scoring model built around the people you can actually reach. By Javier J. Hernandez.">
+<meta name="author" content="Javier J. Hernandez">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://javierjotah.github.io/account-scoring-simulator/">
+<meta property="og:title" content="Account Scoring Simulator">
+<meta property="og:description" content="A quarter at a fictional SaaS company, replayed week by week from a real AI agent's recorded run and scored with BRIEF, an account scoring model built around the people you can actually reach. By Javier J. Hernandez.">
+<meta property="og:image" content="https://javierjotah.github.io/account-scoring-simulator/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An audit trail card from the simulator: the agent settles a meeting at Cindervale Security and moves its BRIEF score from 64 to 71, Tier B to A.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Account Scoring Simulator",
+  "url": "https://javierjotah.github.io/account-scoring-simulator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web browser",
+  "description": "A RevOps console for one quarter at a fictional B2B SaaS company. 150 inputs across 405 accounts, from calls and email replies to intent signals and lost deals. Code settles the routine ones and an AI agent decides the 74 that need judgment under BRIEF, then tells the right person what to do next. Every decision is replayed from the recorded run.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Person",
+    "name": "Javier J. Hernandez",
+    "jobTitle": "Senior Revenue Operations Manager",
+    "sameAs": "https://www.linkedin.com/in/javierjotah"
+  }
+}
+</script>
+<script>
+/* Phone mode: below 820px wide or 500px tall, as in the Comp Plan, or with ?phone in the address. */
+(function(){
+  var forced = /[?&]phone\b/.test(location.search), m = window.matchMedia("(max-width:820px), (max-height:500px)");
+  function set(){ document.documentElement.classList.toggle("as-phone", forced || m.matches); }
+  set(); if (m.addEventListener) m.addEventListener("change", set); else m.addListener(set);
+})();
+</script>
+<!-- The tab icon: a white folder in the Comp Plan's navy square. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f4e79'/><path d='M6 10.5 Q6 8.5 8 8.5 L13 8.5 L15.5 11 L24 11 Q26 11 26 13 L26 22.5 Q26 24.5 24 24.5 L8 24.5 Q6 24.5 6 22.5 Z' fill='white'/></svg>">
+<link rel="stylesheet" href="css/compplan-base.css">
+<link rel="stylesheet" href="css/compplan-mock.css">
+<link rel="stylesheet" href="css/sim.css">
+</head>
+<body>
+
+<!-- The phone page: shown instead of the dashboard below 820px wide or 500px tall. -->
+<div class="phone" id="phone"></div>
+
+<div class="frame" id="frame">
+  <div class="topbar">
+    <div class="gap"></div>
+    <div class="mid" id="mid">
+      <span class="behind" id="behind"></span>
+      <div class="navbtn" id="nav-crm"></div>
+      <div class="navbtn" id="nav-work"></div>
+    </div>
+    <div class="gap"></div>
+    <div class="navbtn" id="nav-tour"></div>
+    <div class="navbtn" id="nav-build"></div>
+  </div>
+
+  <div class="body">
+    <div class="view" id="view"></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</div>
+
+<!-- How did I build this?: the Comp Plan's build page, its markup copied from the live site (sheet, lede,
+     click-to-open sections, closing line); the words are in js/copy.js and js/build.js writes them in. -->
+<div class="layer" id="buildlayer" hidden>
+  <div class="sheet" role="dialog" aria-label="How did I build this">
+    <button class="sheetx" data-close title="Close">&times;</button>
+    <h2 id="build-title"></h2>
+
+    <div class="sheetscroll">
+      <div class="lede" id="build-lede"></div>
+      <div class="secs" id="build-secs"></div>
+    </div>
+
+    <p class="close" id="build-close"></p>
+  </div>
+</div>
+
+
+<!-- The two Behind the dashboard views: the same layer, a wider sheet. -->
+<div class="layer" id="crmlayer" hidden>
+  <div class="sheet bigsheet" role="dialog">
+    <div class="vhead">
+      <h2 id="crm-title"></h2><span class="q" data-note="crm">?</span>
+      <span class="vline" id="crm-line"></span>
+      <button class="sheetx" data-close title="Close">&times;</button>
+    </div>
+    <div class="vbody" id="crm-body"></div>
+  </div>
+</div>
+<div class="layer" id="worklayer" hidden>
+  <div class="sheet bigsheet worksheet" role="dialog">
+    <div class="vhead">
+      <h2 id="work-title"></h2><span class="q" data-note="work">?</span>
+      <span class="vline" id="work-line"></span>
+      <button class="sheetx" data-close title="Close">&times;</button>
+    </div>
+    <div class="vbody" id="work-body"></div>
+  </div>
+</div>
+
+<div class="hovcard" id="hov"></div>
+<!-- The tutorial, the Comp Plan's tour overlay, its markup copied from the live site: the build page's gist
+     with the curved arrow, the highlight, the inert layer, the card, the Leaving already? check and the closing note.
+     The card is also the views' first-time notes, which hide its Back and Next row. -->
+<div id="tour-build"></div>
+<svg id="tour-arrow"><path id="tour-arrowpath" fill="none"
+  stroke="#b3261e" stroke-width="2.4" stroke-linecap="round"/>
+  <path id="tour-arrowhead" fill="#b3261e"/></svg>
+<div id="tour-spot"></div>
+<div id="tour-block"></div>
+<div id="tour-card">
+  <button class="x" id="tour-x" title="Close">&times;</button>
+  <h3 id="tour-title"></h3>
+  <div id="tour-body"></div>
+  <div class="row"><button id="tour-back">Back</button><button class="primary" id="tour-next">Next</button></div>
+</div>
+<div id="tour-confirm"><div class="c">
+  <h3 id="tour-cfttl"></h3><p id="tour-cfbody"></p>
+  <div class="row"><button id="tour-cfleave"></button><button class="primary" id="tour-cfstay"></button></div>
+</div></div>
+<div id="tour-done"></div>
+
+<script src="js/copy.js"></script>
+<script src="js/hovcard.js"></script>
+<script src="js/tip.js"></script>
+<script src="js/rail.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/topbar.js"></script>
+<script src="js/build.js"></script>
+<script src="js/crm-view.js"></script>
+<script src="js/work-view.js"></script>
+<script src="data/quarter.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/dash-tiles.js"></script>
+<script src="js/dash-chart.js"></script>
+<script src="js/dash-rows.js"></script>
+<script src="js/dash-close.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/tour.js"></script>
+</body>
+</html>

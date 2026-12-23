@@ -1,0 +1,717 @@
+/* WHAT THIS SIMULATOR ADDS to the Comp Plan's look. compplan-base.css and compplan-mock.css are the Comp Plan's own
+   files, copied unchanged; nothing here overrides them except where a rule says so. Colours and type come from their
+   tokens (--accent, --line, --ink-faint and the rest). */
+
+/* ---- top bar: the BEHIND THE DASHBOARD label, to the left of its two buttons, in the micro-label style. The label is
+   not part of what is centred: the page's centre falls in the gap between the two buttons (Javier), which
+   topbar.js sets once the buttons have their width. ---- */
+.topbar .mid{transform:none;}
+.topbar .behind{position:absolute; right:100%; top:50%; transform:translateY(-50%); margin-right:10px;
+  font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; color:var(--muted); white-space:nowrap;}
+
+/* ---- the rail: wide enough for RESONANCE AI LIBRARY on one line at 10.5px; the tiles keep the Comp Plan's exact
+   size (112px), centred in the column (Javier) ---- */
+.rail{width:142px; flex:0 0 142px; align-items:center;}
+.rail .file{width:112px;}
+.railttl{font-size:10.5px; white-space:nowrap;}
+
+/* ---- the two back-end views: the Comp Plan's layer, a wider sheet ---- */
+.sheet.bigsheet{width:min(1360px, 96vw); height:calc(100vh - 10vh - 18px); padding:18px 20px 14px;}
+.layer .sheet.worksheet{width:min(1040px, 96vw);}
+.vhead{display:flex; align-items:baseline; gap:8px; padding-right:34px; margin-bottom:10px; flex:0 0 auto;}
+.vhead h2{margin:0; font-size:18px;}
+.vhead .q{align-self:center; cursor:pointer;}
+.vhead .vline{color:var(--ink-faint); font-size:12.5px; margin-left:8px;}
+.bigsheet .sheetx{top:13px;}
+.vbody{flex:1 1 auto; min-height:0; display:flex; flex-direction:column;}
+.loading{color:var(--ink-faint); font-size:13px;}
+.placeholder{color:var(--ink-faint); font-size:12.5px; margin:0 0 10px;}
+
+
+.linkbtn{font:inherit; font-size:12px; font-weight:600; color:var(--accent); background:none; border:0;
+  padding:0; cursor:pointer;}
+.linkbtn:hover{text-decoration:underline;}
+
+/* ---- Resonance AI's CRM ---- */
+.crmtools{display:flex; align-items:center; gap:18px; margin-bottom:8px; font-size:12.5px; flex:0 0 auto;}
+.crmtools .strip{display:flex; align-items:center; gap:10px; padding:6px 10px; border:1px solid #c6d4e2;
+  background:#eef3f8; border-radius:6px;}
+.crmtools .strip b{font-weight:600; color:var(--ink);}
+.crmtools .find{display:flex; align-items:center; gap:8px; margin-left:auto;}
+.crmtools .find input{font:inherit; font-size:12.5px; width:280px; padding:5px 9px; border:1px solid var(--line);
+  border-radius:6px; background:#fff; color:var(--ink);}
+.crmtools .find input:focus{outline:2px solid #c6d4e2; border-color:var(--accent);}
+.crmtools .rowcount{color:var(--ink-faint); min-width:76px; text-align:right;}
+
+/* The grid: a plain spreadsheet, nothing that passes for any product's own. */
+.grid{flex:1 1 auto; min-height:0; overflow:auto; position:relative; border:1px solid var(--line);
+  border-radius:6px 6px 0 0; background:#fff; font-size:12px; font-variant-numeric:tabular-nums;}
+.gin{position:relative;}
+.gr{position:absolute; left:0; display:flex; height:22px;}
+.gr.head, .gr.hrow{position:sticky; z-index:3;}
+.gr.head{top:0;} .gr.hrow{top:22px;}
+.gr .c{flex:none; padding:0 6px; line-height:21px; height:22px; border-right:1px solid #e6eaef;
+  border-bottom:1px solid #e6eaef; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:#fff;}
+.gr .n{flex:none; width:46px; position:sticky; left:0; z-index:2; text-align:center; line-height:21px; height:22px;
+  background:#f4f6f8; color:var(--ink-faint); font-size:11px; border-right:1px solid #dfe4ea; border-bottom:1px solid #e6eaef;}
+.gr.head .c{background:#f4f6f8; color:var(--ink-faint); text-align:center; font-size:11px;}
+.gr.head .n{z-index:4;}
+.gr.hrow .c{background:#fafbfc; font-weight:600;}
+.gr.hrow .n{z-index:4;}
+.gr .c.mk{background:#e3ecf6; box-shadow:inset 2px 0 0 var(--accent); color:#16324f; font-weight:600; cursor:pointer;}
+/* The score and tier the agent's writes moved: the engine's change, a lighter shade of the same blue. */
+.gr .c.fx{background:#f0f5fa; box-shadow:inset 2px 0 0 #8fb0cf; cursor:pointer;}
+.gr.hist .c{background:#f1f5fa; cursor:pointer;}
+.gr.logrow .c{cursor:pointer;}
+.gr .c.flash{animation:cellflash 1.4s ease;}
+@keyframes cellflash{0%,60%{background:#c9dbee;} 100%{background:#e3ecf6;}}
+
+.tabs{flex:0 0 auto; display:flex; align-items:center; gap:2px; padding:4px 6px; background:#f4f6f8;
+  border:1px solid var(--line); border-top:0; border-radius:0 0 6px 6px; overflow-x:auto;}
+.tab{font:inherit; font-size:11.5px; padding:5px 11px; border:1px solid transparent; border-radius:5px;
+  background:none; color:var(--muted); cursor:pointer; white-space:nowrap;}
+.tab:hover{background:#e9edf2; color:var(--ink);}
+.tab.on{background:#fff; border-color:var(--line); color:var(--accent); font-weight:600;}
+.tabsep{width:1px; align-self:stretch; background:var(--line-strong); margin:2px 8px;}
+.tab .n{color:var(--ink-faint); font-weight:400;}
+.tab.none{opacity:.45;}
+.crmtools .strip.on{background:#e3ecf6; border-color:var(--accent);}
+
+.hovcard .hsep{height:1px; background:var(--line2); margin:10px 0 0;}
+.hovcard .nt b{color:var(--ink);}
+
+/* ---- The agent's work ---- */
+.wkdet{max-width:860px; padding:4px 0 6px;}
+
+/* The input and the agent's note: the Comp Plan's .finding (bold title, then text), in a neutral tone. */
+/* The input and the agent's note bookend the steps in the Comp Plan's page grey, a step darker than the steps. */
+.finding.wkin, .finding.own{background:var(--bg); border-color:var(--line); font-size:13px; line-height:1.55; padding:11px 14px;}
+.finding.wkin > b, .finding.own > b{margin-bottom:6px;}
+dl.kv{display:grid; grid-template-columns:max-content 1fr; gap:2px 14px; margin:0;}
+dl.kv dt{color:var(--ink-soft);} dl.kv dd{margin:0;}
+.finding .quote{margin-top:10px; padding:8px 12px; background:#fff; border-left:3px solid var(--line-strong); border-radius:0 6px 6px 0;}
+.finding .quote .k{display:block; color:var(--ink-soft); font-size:12px; margin-bottom:2px;}
+.finding.own{margin-top:4px;}
+.finding.own p b, .finding.own li b{display:inline; margin:0;}   /* the Comp Plan's .finding b is a title block */
+.finding.own p{margin:0 0 6px;} .finding.own ul{margin:0 0 6px; padding-left:20px;} .finding.own li{margin:2px 0;}
+
+/* The steps: each tinted by what happened, in the Comp Plan's finding tones. */
+.tl{list-style:none; counter-reset:st; margin:14px 0 14px; padding:0;}
+.tl > li{counter-increment:st; position:relative; padding:0 0 12px 34px;}
+.tl > li::before{content:counter(st); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%;
+  background:#fff; border:2px solid var(--line-strong); font-size:11px; font-weight:700; display:flex;
+  align-items:center; justify-content:center; color:var(--muted);}
+.tl > li::after{content:""; position:absolute; left:11px; top:33px; bottom:0; width:2px; background:var(--line2);}
+.tl > li:last-child::after{display:none;}
+.stepbox{border:1px solid var(--line2); border-radius:7px; padding:9px 12px 8px; background:#f7f9fb;}
+.tl > li.test .stepbox{background:#eef3f8; border-color:#c6d4e2;}  .tl > li.test::before{border-color:var(--accent); color:var(--accent);}
+.tl > li.no .stepbox{background:var(--bad-soft); border-color:#eab9b4;}  .tl > li.no::before{border-color:var(--bad); color:var(--bad);}
+.tl > li.ok .stepbox{background:var(--good-soft); border-color:#b8ddc9;}  .tl > li.ok::before{border-color:var(--good); color:var(--good);}
+.stepbox .st{font-size:13px; font-weight:650; margin:0 0 5px;}
+.stepbox .line{font-size:12.5px; line-height:1.5; margin:0 0 3px;}
+.stepbox .line.moved{font-weight:600; color:var(--accent);}
+.stepbox > .linkbtn{margin-top:4px;}
+.call{font-size:12.5px; line-height:1.5; margin:0 0 4px; display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 8px;}
+.call .tool{font-size:10px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--ink-faint);
+  white-space:nowrap; min-width:96px;}
+.call .q{cursor:pointer; align-self:center; margin-left:-4px;}
+.call .sum{color:var(--ink); flex:1 1 300px;}
+.call .linkbtn.more{font-size:11.5px; color:var(--ink-faint); font-weight:600;}
+.call .linkbtn.more:hover{color:var(--accent);}
+
+/* The card link: small and quiet, in the back-end buttons' own style, so it reads as a door out of the dashboard. */
+.behind-link{font:inherit; font-size:9.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink-faint); background:#fff; border:1px solid var(--line); border-radius:6px; padding:3px 8px;
+  cursor:pointer; white-space:nowrap; transition:border-color .12s ease, color .12s ease, background-color .12s ease;}
+.behind-link:hover{border-color:var(--accent); background:var(--accent); color:#fff;}
+
+/* The Comp Plan's hover card sits under its layer (400 against 600); here it also opens inside the two views, so
+   it is lifted above it. */
+#hov{z-index:700;}
+#qtip{z-index:800; pointer-events:none;}
+
+/* The first-time note is the Comp Plan's tour card (#tour-card, compplan-mock.css), lifted above the layer, with
+   its body in paragraphs and no button row under them. */
+#tour-card{z-index:900; width:520px;}   /* wider than the Comp Plan's 380px, so the notes are shorter (Javier) */
+#tour-body p:last-child{margin-bottom:0;}
+/* The tutorial uses the same card at the Comp Plan's own size and z-order; as a first-time note it has no Back
+   and Next. Its paragraphs keep the Comp Plan's spacing, and the last one sits above the buttons. */
+#tour-card:not(.tourmode) .row{display:none;}
+#tour-card.tourmode{z-index:410; width:380px;}
+#tour-card.tourmode.wide{width:470px;}
+#tour-card.tourmode #tour-body p:last-child{margin-bottom:15px;}
+#tour-card.tourmode #tour-body p.ln{margin:0 0 4px;}
+#tour-card.tourmode #tour-body p.ln + p:not(.ln){margin-top:11px;}
+#tour-card .q{margin:0 1px; vertical-align:-1px; position:relative; top:-1px; cursor:default; pointer-events:none;}   /* the icon inline in a sentence: no gap before it, centred on the text's x-height */
+
+/* The agent's work: the list of inputs, the Comp Plan's table, with a breakdown opening under a row. */
+.wkbox{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; margin:0;}
+.wkbox .wkscroll{flex:1 1 auto; min-height:0; max-height:none; overflow:auto;}
+.wklist th{position:sticky; top:0; background:#fff; z-index:1;}
+.wklist tr.wkrow{cursor:pointer;}
+.wklist tr.wkrow:hover td{background:#f1f5f9;}
+.wklist tr.wkrow.open td{background:#e8eef5; font-weight:600;}
+.wklist tr.wkrow .tw{cursor:pointer; display:inline-block; width:14px; color:var(--muted);}
+.wklist tr.wkrow:hover .tw{color:var(--accent);}
+.wklist .back{color:var(--bad); font-weight:700;}
+.wklist tr.det > td{padding:12px 14px 14px 30px; background:#fbfcfd; border-bottom:1px solid var(--line2);}
+
+/* What came back, in readable form. */
+.call .ans{flex:1 1 100%; background:#fff; border:1px solid var(--line2); border-radius:6px; padding:8px 10px;
+  max-height:340px; overflow:auto; font-size:11.5px; margin-top:3px;}
+.call .ans[hidden]{display:none;}
+.ans .ak{font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:700; color:var(--ink-faint); margin:6px 0 3px;}
+.ans .ak:first-child{margin-top:0;}
+dl.rd{display:grid; grid-template-columns:max-content 1fr; gap:2px 12px; margin:0;}
+dl.rd dt{color:var(--muted);} dl.rd dd{margin:0; min-width:0;}
+table.rt{width:auto; border-collapse:collapse; font-size:11px; margin:2px 0;}
+table.rt th{font-size:9.5px; padding:3px 6px; background:#f4f6f8;}
+table.rt td{padding:3px 6px; vertical-align:top; border-bottom:1px solid #eef1f5;}
+.none{color:var(--ink-faint);}
+
+/* The score's five letters, apart from the tier. */
+.lets{display:inline-flex; gap:10px; margin-left:12px; color:var(--ink-soft);}
+.lets b{color:var(--ink); font-weight:700; margin-right:1px;}
+/* The pencil and the envelope beside a step's title. */
+.stepbox .st .ico{vertical-align:-2px; margin-left:7px; color:var(--ink-soft);}
+
+/* ======================================================================
+   THE MAIN AREA
+   ====================================================================== */
+#view{overflow:hidden;}
+#view.dash{padding:10px 12px 0;}
+/* The fixed top: the filters, the BAN tiles, the three column headings. */
+.dtop{flex:0 0 auto;}
+/* A filter card, in the Week lever's own style: the name and its "?" on top, the picklist under it. */
+.fcard{flex:0 1 auto; min-width:0; border:1px solid var(--line2); border-radius:6px; padding:4px 8px 4px;
+  background:#fbfcfd; display:flex; flex-direction:column; justify-content:space-between; height:46px;}
+.fcard .lab{font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); display:flex;
+  align-items:center; white-space:nowrap;}
+.fcard .lab .q{margin-left:auto; padding:0;}
+.fcard .lab .q, .lever .lab .q{flex:0 0 13px;}
+.fcard select{font:inherit; font-size:12px; border:0; background:transparent; padding:0 2px 0 0; margin:0 0 0 -2px;
+  color:var(--ink); cursor:pointer; min-width:96px; max-width:230px; width:100%; outline:none;}
+.fcard select:focus-visible{outline:2px solid #c6d4e2;}
+.fcard:hover{border-color:var(--line-strong);}
+#f-acc{max-width:240px;}
+.dfil .segs{margin-left:2px; vertical-align:0;}
+.dfil .levers{display:flex; margin:0; flex:0 0 auto;}
+.dfil .levers .lever{flex:0 0 238px; height:46px; padding:4px 8px 4px; box-sizing:border-box;}
+.dfil .levers .lever .track{margin:4px 0 3px;}
+/* the This week | Quarter so far switch, inside the Week card, as two legend squares (Javier) */
+.wbot{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.wbot .val{font-size:10.5px;}
+.wopts{display:flex; gap:9px;}
+.wopt{display:inline-flex; align-items:center; gap:4px; font-size:10px; color:var(--muted); cursor:pointer; white-space:nowrap;}
+.wopt i{display:inline-block; width:8px; height:8px; border-radius:2px; border:1px solid var(--line-strong); background:#fff;}
+.wopt.on{color:var(--ink); font-weight:600;}
+.wopt.on i{background:var(--accent); border-color:var(--accent);}
+.wopt:hover{color:var(--accent);}
+.dfil .levers .lever .track{cursor:pointer;}
+#lever-week{user-select:none;}
+
+/* The BAN tiles: the Comp Plan's tiles, one row, taller than its 86px to hold the pictures; wider gaps between the
+   three groups. A click sets the tile's filter; the picked tile takes the accent edge. */
+.tiles.dtiles{height:auto; margin-bottom:9px; gap:8px; align-items:stretch;}
+.dtiles .tile{height:132px; flex:1 1 0; min-width:0; cursor:pointer; padding:9px 11px 9px;}
+.dtiles .tile:hover{border-color:var(--line-strong);}
+.dtiles .tile.picked{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent);}
+/* One part of a tile picked (Javier, 22 December 2026): the part ringed and its label bold, the others faded back. */
+.dtiles .tp{cursor:pointer;}
+.dtiles .tp.off{opacity:.3;}
+.dtiles .c4.tp.on i{box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--accent);}
+.dtiles .c4.tp.on .l, .dtiles .donut .lg .tp.on{color:var(--ink); font-weight:700;}
+.dtiles .trow.tp.on .l b{font-weight:800;}
+.dtiles .trow.tp.on .tb{box-shadow:0 0 0 1.5px var(--accent);}
+.dtiles .tile .v{font-size:20px; margin:2px 0 4px; white-space:nowrap;}
+.dtiles .tile .art{margin-top:0;}
+.dtiles .tile .cap{margin-top:auto; padding-top:4px;}
+.dtiles .donut{display:flex; flex-direction:column; align-items:center; gap:5px; margin-top:4px;}
+.dtiles .donut .ring{flex:none; width:68px; height:68px; margin:0; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.dtiles .donut .ring span{width:48px; height:48px; border-radius:50%; background:#fbfcfd; font-size:24px; font-weight:650;
+  display:flex; align-items:center; justify-content:center;}
+.dtiles .lg{font-size:10.5px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:center; gap:1px 10px; white-space:nowrap; line-height:14px;}
+.dtiles .dt-needs .donut .ring{width:62px; height:62px;} .dtiles .dt-needs .donut .ring span{width:44px; height:44px; font-size:22px;}
+.dtiles .dt-needs .donut{gap:3px; margin-top:2px;}
+.zsw{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; vertical-align:0;}
+.lrow{margin-top:5px;}
+.lrow .l{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-bottom:2px; line-height:13px;}
+.lrow .l b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums;}
+.dtiles .dt-cost .cap{white-space:normal; line-height:1.35;}
+.rows4{display:flex; flex-direction:column; gap:2px;}
+.rows2{display:flex; flex-direction:column; gap:5px; margin-top:4px;}
+.cols4{display:flex; gap:8px; align-items:flex-end; height:62px; margin-top:2px;}
+.c4{flex:1; display:flex; flex-direction:column; align-items:center; height:100%; font-size:9.5px; color:var(--muted);}
+.c4 i{flex:1; width:16px; position:relative; background:#eef2f6; border-radius:3px 3px 0 0;}
+.c4 i b{position:absolute; left:0; right:0; bottom:0; border-radius:3px 3px 0 0;}
+.c4 .n{font-size:10.5px; font-weight:600; color:var(--ink); line-height:13px;}
+.c4 .l{white-space:nowrap; line-height:13px;}
+/* a tier's bar with its start-of-quarter tick and its change marker (as designed) */
+.trow{margin-top:5px;}
+.trow .l{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-bottom:2px; line-height:13px;}
+.trow .l b{color:var(--ink); font-weight:600;}
+.trow .up, .hovcard .up{color:#1a6b47; font-weight:700;} .trow .dn, .hovcard .dn{color:#b3261e; font-weight:700;}
+.trow .none{color:var(--ink-faint); font-weight:400;}
+/* a tier's change, in the BRIEF badge's shape, grey: a tier gaining or losing accounts is not good or bad news */
+.tpill{font-size:10px; font-weight:700; border-radius:8px; padding:0 6px; line-height:14px; background:#eef2f6;
+  color:#4a5562; border:1px solid #d7dee7; font-variant-numeric:tabular-nums;}
+/* Cost by week: the Comp Plan's spark (Who is where), in week order, the week in view darker with This week */
+.dtiles .dt-cost .v{font-size:26px; margin:2px 0 5px; line-height:1.15;}
+.dtiles .dt-cost .spark{display:flex; gap:2px; align-items:flex-end; height:24px;}
+.dtiles .dt-cost .spark s{flex:0 0 calc((100% - 26px) / 14); background:#8fb0cf; border-radius:1px; text-decoration:none;}   /* one fourteenth each: the strip fills as the quarter does */
+.dtiles .dt-cost .spark s.on{background:var(--accent);}
+.hovcard dl.byw{grid-template-columns:auto auto auto auto; gap:2px 10px; padding-top:6px;}
+.hovcard dl.byw dt{color:var(--ink-soft);} .hovcard dl.byw dd{font-weight:500;}
+.hovcard dl.byw .top{font-weight:700; color:var(--ink);}
+.tb{position:relative; height:7px; background:#e6ebf1; border-radius:4px;}
+.tb i{position:absolute; left:0; top:0; bottom:0; border-radius:4px;}
+.tb u{position:absolute; top:-3px; bottom:-3px; width:2px; background:#16202c;}
+
+/* The tiles' hovers: the Comp Plan's card with its segmented bar and colour squares. */
+.hovcard .hbar{display:flex; height:10px; border-radius:5px; overflow:hidden; margin:10px 13px 2px; background:#eef2f6;}
+.hovcard .hbar b{display:block; height:100%;}
+.hovcard dl.cnt{grid-template-columns:1fr auto;}
+.hovcard dl.mv{grid-template-columns:auto 1fr; border-top:1px solid var(--line2); margin-top:8px; padding-top:8px;}
+.hovcard dl.mv .fa{color:var(--ink-faint); font-weight:400;}
+.hovcard dl.mv dd{white-space:normal;}
+.hovcard .rows{padding:4px 13px 2px;}
+.hovcard .rows .trow .l{font-size:11.5px;}
+.hovcard .rows .trow{margin-top:8px;}
+.hovcard .tb{height:9px;}
+.hovcard .vd .cr{font-weight:650;}
+.hovcard .hgrp{margin-top:6px;}
+.hovcard .hk{padding:6px 13px 0; font-size:9px; letter-spacing:.07em; text-transform:uppercase; font-weight:700; color:var(--ink-faint);}
+.hovcard .nlist{padding:8px 13px 2px; display:flex; flex-direction:column; gap:7px;}
+.hovcard .ni{display:flex; flex-direction:column; line-height:1.35;}
+.hovcard .ni .nw{font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--ink-faint);}
+.hovcard .nt.tight{padding-top:0; margin-top:-4px;}
+.hovcard .nt.rest{padding-top:9px; color:var(--ink);}
+
+/* The three small headings over the columns, in the micro-label style, fixed with the filters. */
+.dheads, .drowi{display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr) minmax(0,.94fr); column-gap:30px;}
+.dheads{padding:2px 14px 6px 0; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600;
+  color:var(--muted); border-bottom:1px solid var(--line2);}
+.dheads > div{display:flex; align-items:center;}
+
+/* One scroll for everything under the header, with the Comp Plan's thin scrollbar, between the columns and the rail. */
+.dscroll{flex:1 1 auto; min-height:0; overflow-y:auto; padding:12px 6px 16px 0;
+  scrollbar-width:thin; scrollbar-color:#c3ccd8 transparent;}
+.dscroll::-webkit-scrollbar{width:9px;}
+.dscroll::-webkit-scrollbar-thumb{background:#c3ccd8; border-radius:99px; border:3px solid #fff;}
+.dempty{padding:28px 4px; color:var(--muted); font-size:13px;}
+
+/* ---- the folders: cream, a tan border, rounded corners and a tab, never white ---- */
+.drowi{align-items:start; margin-bottom:22px; border-radius:12px;}
+.drowi.flash .fbody{box-shadow:0 0 0 3px #f2c14e;}
+.cell2, .cell3{position:relative; min-width:0;}
+.fold{position:relative; padding-top:12px; min-width:0;}
+.ftab{position:absolute; top:0; left:24px; width:104px; height:16px; background:#fdf3df; border:1px solid #dccfb2;
+  border-bottom:none; border-radius:7px 7px 0 0;}
+.fbody{position:relative; background:#fdf3df; border:1px solid #dccfb2; border-radius:12px; padding:12px 15px 13px;
+  font-size:13px; line-height:1.5; color:#2b323b; cursor:pointer;}
+/* the connector: a thin line in the folders' tan across the gap, ending in a small chevron */
+.conn{position:absolute; left:-30px; top:44px; width:28px; height:1.5px; background:#cdbd98;}
+.conn::after{content:""; position:absolute; right:-1px; top:-3.5px; width:7px; height:7px; border-top:1.5px solid #cdbd98;
+  border-right:1.5px solid #cdbd98; transform:rotate(45deg);}
+/* the action's folder takes its colour on the tab and the left edge */
+.fact[data-col="Red"] .ftab{background:#b4433b; border-color:#b4433b;}
+.fact[data-col="Amber"] .ftab{background:#c8881f; border-color:#c8881f;}
+.fact[data-col="Green"] .ftab{background:#2f7d55; border-color:#2f7d55;}
+.fact[data-col="Red"] .fbody{border-left:4px solid #b4433b;}
+.fact[data-col="Amber"] .fbody{border-left:4px solid #c8881f;}
+.fact[data-col="Green"] .fbody{border-left:4px solid #2f7d55;}
+
+.fbody .meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:11px; color:#8a95a3; margin-bottom:6px;}
+.fbody .tag{background:#fff; border:1px solid #e2d9c6; border-radius:9px; padding:0 8px; color:#3b4652; font-size:10.5px; line-height:17px;}
+.fbody .tag.kind{background:#e8eef5; border-color:#d3deea; color:#1f4e79;}
+.fbody .tag.code{background:#e3f3f1; color:#0f6b66; border-color:#b5dcd7;}
+.fbody .tag.agent{background:#efe9f7; color:#5a3b8c; border-color:#dccff0;}
+.fbody .rid{font-size:11px; color:#8a95a3; font-variant-numeric:tabular-nums;}
+.fbody .acct{display:block; font-size:18px; font-weight:650; color:#16202c; line-height:1.3; cursor:pointer;}
+.fbody .aacct, .fbody .facct{font-size:12px; font-weight:600; color:#33404d; cursor:pointer;}
+.fbody .facct{display:block; margin-bottom:3px;}
+.fbody [data-acc]:hover{text-decoration:underline;}
+.fbody .accid{font-size:12px; font-weight:400; color:#8a95a3;}
+.fbody .chead{font-weight:650; font-size:13.5px; margin-top:8px;}
+.fbody .cexp{margin-top:6px;}
+.fbody .quote{margin-top:8px; padding:7px 11px; background:#fff; border-left:3px solid #dccfb2; border-radius:0 6px 6px 0;
+  font-size:12.5px; color:#3b4652;}
+.fbody .dhead{font-weight:700; font-size:13.5px; margin:2px 0 3px;}
+.fbody .pills{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:9px;}
+.fbody .pills .behind-link{margin-left:auto;}
+.fbody .verdict .more{font:inherit; font-size:12px; font-weight:600; color:var(--accent); background:none; border:0;
+  padding:0; cursor:pointer; white-space:nowrap;}
+.fbody .verdict .more:hover{text-decoration:underline;}
+/* no action: the connector still arrives, at a small grey label, with no folder */
+.noact{padding:37px 0 0 10px; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; color:var(--ink-faint);}
+.fbody .tag.sp{font-weight:600; color:#2b323b;}
+.fbody .riskline{margin-top:7px; font-size:12px; color:var(--warn); font-weight:600;}
+.fbody .riskline.ok{color:var(--good);}
+.fbody .closes{margin-top:7px; font-size:12px; color:var(--good); font-weight:600;}
+.golink{text-decoration:underline; cursor:pointer;}
+.golink:hover{color:var(--accent);}
+.fact .fh{display:block; font-size:13.5px; font-weight:650; color:#16202c; margin-bottom:4px;}
+.fact .act{font-weight:600;}
+.fact .to, .fact .status{color:#4a5562; font-size:12px; margin-top:2px;}
+.fact .pill{font-size:10.5px; border-radius:9px; padding:0 7px; line-height:17px; display:inline-block; border:1px solid;}
+.fact .pill.Red{background:var(--bad-soft); color:var(--bad); border-color:#f0c3bf;}
+.fact .pill.Amber{background:var(--warn-soft); color:var(--warn); border-color:#ecd2a8;}
+.fact .pill.Green{background:var(--good-soft); color:var(--good); border-color:#b8ddc9;}
+
+/* the BRIEF circles: 42px, the letter bold and right on its circle */
+.dbrief{display:flex; gap:14px; margin-top:12px;}
+.dbrief .bl{display:flex; flex-direction:column; align-items:center;}
+.dbrief .bl > span:first-child{font-size:12px; font-weight:700; color:#5a6674; line-height:1; margin-bottom:1px;}
+.dbrief .bl svg{display:block;}
+.dbrief .bd{margin-top:3px; font-size:10.5px; font-weight:700; border-radius:8px; padding:0 5px; line-height:15px; white-space:nowrap;}
+.dbrief .bd.up{background:var(--good-soft); color:var(--good); border:1px solid #b8ddc9;}
+.dbrief .bd.down{background:var(--bad-soft); color:var(--bad); border:1px solid #f0c3bf;}
+.dbrief .bd.risk{background:#fff6e5; color:var(--warn); border:1px dashed #d9a441;}
+.pulse .bd.up, .pulse .bd.down, .pulse .bd.risk{animation:bp .9s ease-in-out 5;}
+@keyframes bp{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.35; transform:scale(1.25);}}
+
+/* The folders' hovers: the Comp Plan's card, one line per field, the grey band, the comparison bars. */
+.hovcard dl.kv1{grid-template-columns:auto 1fr;}
+.hovcard dl.kv1 dd{text-align:right;}
+.hovcard dl.kv1 dt.w{grid-column:1/-1; margin-top:3px;}
+.hovcard dl.kv1 dd.w{grid-column:1/-1; text-align:left; margin-top:-2px;}
+.hovcard .fw.band{margin-top:9px;}
+.hovcard .cmp .cl{text-transform:none; letter-spacing:0; font-size:11.5px; color:#3b4652; font-weight:600;}
+.hovcard .cmp .cl b{font-size:11.5px;}
+.hovcard .cmp .cl .up, .hovcard .cmp .cl .dn{font-size:10.5px; margin-left:4px;}
+.hovcard .parts{clear:both; font-size:10.5px; color:#8a95a3; margin-top:3px; line-height:1.35;}
+.hovcard .cmps .cmp{margin-bottom:9px;}
+.hovcard ol.tline{list-style:none; margin:8px 13px 0; padding:0 0 0 12px; border-left:2px solid var(--line2);}
+.hovcard ol.tline li{position:relative; padding:2px 0 5px;}
+.hovcard ol.tline li::before{content:""; position:absolute; left:-17px; top:7px; width:8px; height:8px; border-radius:50%;
+  background:#fff; border:2px solid var(--line-strong);}
+.hovcard ol.tline li b{margin-right:8px;}
+.hovcard ol.tline li span{color:var(--ink-soft);}
+
+/* ---- the account chart ---- */
+.dbox{border:1px solid var(--line2); border-radius:8px; background:#fff; margin-bottom:16px;}
+.achart .chead2{display:flex; align-items:baseline; justify-content:space-between; padding:8px 12px;
+  border-bottom:1px solid var(--line2);}
+.achart .chead2 b{font-size:13px; font-weight:650;}
+.achart .chead2 span{font-size:11.5px; color:var(--muted);}
+.achart .flat{padding:10px 12px; font-size:12.5px; color:var(--muted);}
+.acwrap{padding:8px 12px 0; overflow:hidden;}
+.acsvg{display:block; max-width:100%; height:auto;}
+.acsvg circle{cursor:pointer;}
+.aclg{display:flex; gap:18px; padding:4px 12px 9px; font-size:11px; color:var(--muted);}
+.aclg .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:-1px;}
+.aclg .dot.hollow{background:#fff; border:1.8px solid #8a95a3; width:7px; height:7px;}
+
+/* ---- the BAN tiles' figures and the hover tables ---- */
+.dtiles .tile .v{font-size:20px;}
+.dtiles .dt-cost .v{font-size:20px; margin:2px 0 6px; line-height:1.2;}
+.dtiles .dt-cost .spark{height:40px;}
+.dtiles .dt-cost .spark s{flex:1 1 0; max-width:25%;}
+.dtiles .dt-actions .art, .dtiles .dt-score .art{flex:1; display:flex; margin-top:6px;}
+.cols4.c5, .cols4.c2{height:auto; flex:1; gap:6px;}
+.cols4.c5 .c4 .l{white-space:normal; text-align:center; line-height:11px; font-size:9.5px; min-height:22px;}
+.cols4.c5 .c4 i{width:22px;}
+.cols4.c2{gap:18px; padding:0 8px;}
+.cols4.c2 .c4 i{width:46px;}
+.dtiles .dt-score .cap{white-space:normal; line-height:1.35;}
+.dtiles .tile .v .up{color:#1a6b47;} .dtiles .tile .v .dn{color:#b3261e; margin-left:6px;}
+.mps{display:inline-flex; gap:4px;}
+.mp{font-size:10px; font-weight:700; border-radius:8px; padding:0 6px; line-height:14px; font-variant-numeric:tabular-nums;}
+.mp.up{background:var(--good-soft); color:var(--good); border:1px solid #b8ddc9;}
+.mp.dn{background:var(--bad-soft); color:var(--bad); border:1px solid #f0c3bf;}
+.mp.zero{background:#eef2f6; color:#6b7684; border:1px solid #d7dee7;}
+.dtiles .dt-tier .trow{margin-top:4px;}
+.hovcard .ni .ngo{font-size:11px; margin-top:2px; align-self:flex-start;}
+.hovcard .lets2{padding:6px 13px 2px; display:flex; flex-direction:column; gap:5px;}
+.hovcard .lr{display:grid; grid-template-columns:104px 1fr 1fr; align-items:center; gap:0; font-size:11px;}
+.hovcard .lr .ll{white-space:nowrap; color:var(--ink-soft);}
+.hovcard .lr .lneg, .hovcard .lr .lpos{display:flex; align-items:center; gap:4px;}
+.hovcard .lr i{flex:1; height:8px; position:relative; background:transparent;}
+.hovcard .lr .lneg i b{position:absolute; right:0; top:0; bottom:0; background:#e3a8a2; border-radius:3px 0 0 3px;}
+.hovcard .lr .lpos i b{position:absolute; left:0; top:0; bottom:0; background:#9fd0b4; border-radius:0 3px 3px 0;}
+.hovcard .lr .lpos{border-left:1px solid #b9c3ce;}
+.hovcard .lr .n{flex:0 0 28px; font-size:10.5px; font-weight:700; font-variant-numeric:tabular-nums;}
+.hovcard .lr .lneg .n{text-align:right;}
+.hovcard .bywk{padding:6px 13px 2px; display:grid; grid-template-columns:1fr 1fr; gap:3px 16px;}
+.hovcard .wk{display:grid; grid-template-columns:30px 1fr 38px 14px; align-items:center; gap:5px; font-size:10.5px; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+.hovcard .wk i{height:6px; background:#eef2f6; border-radius:3px; position:relative;}
+.hovcard .wk i b{position:absolute; left:0; top:0; bottom:0; background:#8fb0cf; border-radius:3px;}
+.hovcard .wk .wc{text-align:right; color:var(--ink);} .hovcard .wk .wn{text-align:right; color:var(--ink-faint);}
+.hovcard .wk.top .wl, .hovcard .wk.top .wc{font-weight:700; color:var(--ink);} .hovcard .wk.top i b{background:var(--accent);}
+.dtiles .tile{height:140px;}
+.dtiles .dt-tier .v{margin:0 0 2px;}
+.dtiles .dt-tier .trow{margin-top:3px;}
+.dtiles .dt-tier .trow .l{margin-bottom:1px;}
+.dtiles .dt-tier .tb{height:6px;}
+.dtiles .dt-cost .spark{height:30px;}
+.hovcard dl.mv dt{white-space:nowrap;}
+.hovcard dl.mv dt{white-space:nowrap;} .hovcard .nwr{white-space:nowrap;}
+/* the donut rings, sized to their tiles */
+.dtiles .donut .ring{width:66px; height:66px;}
+.dtiles .donut .ring span{width:52px; height:52px; font-size:19px; font-weight:500;}
+.dtiles .dt-needs .donut .ring{width:62px; height:62px;} .dtiles .dt-needs .donut .ring span{width:48px; height:48px; font-size:18px; font-weight:500;}
+.colwrap{flex:1; display:flex; flex-direction:column; min-height:0;}
+.colwrap .cols4{flex:1; min-height:0;}
+.colwrap .lg{font-size:10px; color:var(--muted); display:flex; flex-wrap:wrap; gap:1px 9px; justify-content:center; line-height:13px; margin-top:4px;}
+.cols4.c5 .c4 i{width:20px;}
+.dtiles .dt-tier .v{font-size:17px; font-weight:600;}
+.dtiles .tile .v .sepdot{color:var(--ink-faint); margin:0 2px;}
+.dtiles .tile .v .dn{margin-left:0;}
+/* the donut tiles: the ring centred in the space, its legend at the foot of the tile (Javier) */
+.dtiles .dt-inputs .art, .dtiles .dt-needs .art{flex:1; display:flex; min-height:0;}
+.dtiles .dt-inputs .donut, .dtiles .dt-needs .donut{flex:1; justify-content:space-between; margin-top:6px; gap:0;}
+.dtiles .dt-inputs .donut .ring, .dtiles .dt-needs .donut .ring{margin-top:2px;}
+/* columns: bare, the count sitting on its own column, a 0 with no column (Javier) */
+.cols4 .c4{justify-content:flex-end;}
+.cols4 .c4 i{flex:none !important; border-radius:3px 3px 0 0; min-height:0;}
+.cols4 .c4 .n{margin-bottom:2px;}
+.colwrap .cols4{height:100%;}
+.cols4.c3{gap:10px; padding:0 4px;}
+.cols4.c3 .c4 i{width:34px;}
+.cols4.c3 .c4 .l, .cols4.c2 .c4 .l{white-space:nowrap; margin-top:3px;}
+.dtiles .dt-actions .art{margin-top:4px;}
+.hovcard .cgroups{padding:8px 13px 2px; display:flex; flex-direction:column; gap:8px;}
+.hovcard .cg .ch{display:flex; align-items:center; font-size:12.5px;}
+.hovcard .cg .ch .cn{margin-left:auto; font-weight:650; font-variant-numeric:tabular-nums;}
+.hovcard .cg .cw{font-size:11.5px; color:var(--ink-soft); padding-left:13px; margin-top:1px;}
+.colwrap .cols4{height:auto; flex:1; align-items:flex-end;}
+.cols4 .c4{height:auto;}
+.hovcard .cg .ch .cn{color:var(--ink); padding-right:0;}
+.hovcard .cg .ch b{font-weight:650;}
+.cols4.c3{gap:8px; padding:0;}
+.cols4.c3 .c4 i{width:46px;}
+.dtiles .dt-actions .art{margin-top:2px;}
+.dtiles .dt-tier .v{font-size:18px; margin:1px 0 3px;}
+.dtiles .tile .v .zero, .hovcard .vd .zero{color:var(--ink-faint);}
+.dtiles .dt-tier .mp{font-size:9.5px; line-height:12px; padding:0 5px;}
+.dtiles .dt-tier .trow{margin-top:5px;}
+.mp.gz{background:#eef2f6; color:#3b4652; border:1px solid #d7dee7;}
+.hovcard .rows .tw{font-size:10.5px; color:var(--ink-faint); margin-top:3px;}
+.dtiles .dt-tier .trow{margin-top:8px;}
+.dt-tier .trow .mps, .hovcard .rows .trow .mps{position:relative; top:-3px;}
+.hovcard .lr .n.zero{color:var(--ink-faint);}
+.dtiles .dt-score .art{flex:1 1 auto; min-height:0;}
+.dtiles .dt-score .cap{flex:none; margin-top:4px;}
+.dtiles .dt-score .cols4.c2 .c4 .l{margin-top:2px;}
+.hovcard .lnote{padding:5px 13px 0; margin:0; font-size:11px; color:var(--ink-faint); line-height:1.4;}
+/* Cost by week: a small table */
+.hovcard table.wtab{width:calc(100% - 26px); margin:6px 13px 2px; border-collapse:collapse; font-size:11px; font-variant-numeric:tabular-nums;}
+.hovcard .wtab th{font-size:9px; letter-spacing:.07em; text-transform:uppercase; font-weight:700; color:var(--ink-faint); text-align:left;
+  padding:0 0 4px; border-bottom:1px solid var(--line2);}
+.hovcard .wtab th:nth-child(3), .hovcard .wtab th:nth-child(4){text-align:right;}
+.hovcard .wtab td{padding:2.5px 0; color:var(--ink-soft); white-space:nowrap;}
+.hovcard .wtab tbody tr:nth-child(even) td{background:#f6f8fa;}
+.hovcard .wtab td:first-child{padding-left:4px; width:64px;}
+.hovcard .wtab td.wb{width:100%; padding:0 10px;}
+.hovcard .wtab td.wb i{display:block; height:6px; background:#eef2f6; border-radius:3px; position:relative;}
+.hovcard .wtab td.wb i b{position:absolute; left:0; top:0; bottom:0; background:#8fb0cf; border-radius:3px;}
+.hovcard .wtab td.num{text-align:right; padding-left:12px; color:var(--ink);}
+.hovcard .wtab td:last-child{padding-right:4px;}
+.hovcard .wtab tr.top td{font-weight:700; color:var(--ink);}
+.hovcard .wtab tr.top td.wb i b{background:var(--accent);}
+.hovcard .wtab th:nth-child(3), .hovcard .wtab th:nth-child(4){padding-left:12px;}
+.hovcard .wtab th:first-child{padding-left:4px;} .hovcard .wtab th:last-child{padding-right:4px;}
+.hovcard .wtab td{padding:1px 0; font-size:10.5px; line-height:15px;}
+.hovcard .wtab{margin-top:10px;}
+.hovcard .wtab th{white-space:nowrap;}
+
+/* ======================================================================
+   THE FILTERS (Javier, 16 December 2026)
+   ====================================================================== */
+.dhead{display:flex; align-items:flex-start; gap:16px; margin-bottom:9px;}
+.fgrid{display:grid; grid-template-columns:170px 148px 148px 340px; grid-template-rows:46px 30px; gap:7px 8px; align-items:center;}
+.fgrid > .fsel:last-child{justify-self:start; width:148px;}      /* Action status: 148px, starting at Week's left edge */
+.fsel{display:flex; align-items:center; height:30px; box-sizing:border-box; border:1px solid var(--line2); border-radius:6px;
+  padding:0 4px 0 9px; background:#fbfcfd; min-width:0;}
+.fsel:hover{border-color:var(--line-strong);}
+.fsel select{flex:1 1 0; width:0; min-width:0; font:inherit; font-size:12px; border:0; background:transparent; color:var(--ink);
+  padding:0; margin:0; outline:none; cursor:pointer;}
+.fsel select:focus-visible{outline:2px solid #c6d4e2;}
+.fsel .dv{flex:0 0 1px; align-self:stretch; margin:6px 6px 6px 4px; background:var(--line2);}
+.fsel .q{margin:0 2px 0 0;}
+.wcard{height:46px; box-sizing:border-box; border:1px solid var(--line2); border-radius:6px; padding:5px 11px 7px;
+  background:#fbfcfd; display:flex; flex-direction:column; justify-content:space-between; user-select:none;}
+.wcard .wtop{display:flex; align-items:baseline; gap:12px; line-height:14px;}
+.wcard .lab{font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+.wcard .lab .q{margin-left:5px; vertical-align:baseline; position:relative; top:-1px;}
+.wcard .wopts{display:flex; gap:9px;}
+.wcard .wopt{align-items:baseline;}
+.wcard .val{margin-left:auto; font-size:11.5px; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.wcard .track{height:4px; background:#dde3ea; border-radius:3px; position:relative; margin:0 5px; cursor:pointer;}
+.wcard .track i{position:absolute; top:0; bottom:0; left:0; background:var(--accent); border-radius:3px;}
+.wcard .track u{position:absolute; top:-3.5px; width:11px; height:11px; border-radius:50%; background:#fff; border:2px solid var(--accent);
+  transform:translateX(-50%); box-sizing:border-box;}
+/* ---- THE HEADER AND TILES BY SCREEN (Javier, 17 December 2026) ----
+   No title. Measured at Javier's three screens: 1680x900, 1440x731, 1280x551. */
+.dhead{margin-bottom:10px;}
+.fgrid{width:100%; grid-template-columns:1.1fr .8fr 1fr 1.05fr .85fr 1fr 1fr 314px; grid-template-rows:46px; gap:8px;}
+.fgrid > .wcard{grid-column:8; grid-row:1;}
+.fgrid > .fsel{grid-row:1;}
+.fgrid > .fsel:last-child{width:auto; justify-self:stretch;}
+.wcard .lab{white-space:nowrap; flex:none;}   /* the "?" never wraps under WEEK */
+.wcard .wopts{flex:none;}
+.cols4 .l .lshort{display:none;}
+/* 1420 to 1599 (the 1440 screen): still one line, each picklist at the width its default needs. */
+@media (max-width:1599px){
+  .fgrid{grid-template-columns:minmax(100px,1fr) 90px 126px 144px 104px 132px 138px 314px;}
+}
+/* Under 1420 (the 1280 screen): two rows of four and three, the Week card spanning both with its switch under the
+   slider; the Actions sent column reads Attention. */
+@media (max-width:1419px){
+  .fgrid{grid-template-columns:repeat(4, minmax(0,1fr)) 210px; grid-template-rows:30px 30px; row-gap:7px;}
+  .fgrid > .wcard{grid-column:5; grid-row:1 / span 2; height:auto; align-self:stretch;
+    display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto auto; row-gap:7px; align-content:center; padding:6px 11px;}
+  .fgrid > .fsel{grid-row:auto;}
+  .wcard .wtop{display:contents;}
+  .wcard .lab{grid-column:1; grid-row:1;}
+  .wcard .val{grid-column:2; grid-row:1; justify-self:end;}
+  .wcard .track{grid-column:1 / span 2; grid-row:2;}
+  .wcard .wopts{grid-column:1 / span 2; grid-row:3;}
+  .cols4 .l .lfull{display:none;} .cols4 .l .lshort{display:inline;}
+  .cols4.c3{gap:4px;} .cols4.c3 .c4 i{width:36px;}
+}
+/* The Comp Plan's short windows (its mock.css, 7 October): below 700px tall the tiles go compact and the charts stay. */
+@media (max-height:700px){
+  .tiles.dtiles{gap:6px; margin-bottom:8px;}
+  .dtiles .tile{height:98px; padding:5px 9px; min-width:0; overflow:hidden;}
+  .dtiles .tile .k{font-size:8.5px; letter-spacing:.03em; white-space:nowrap;}
+  .dtiles .tile .v, .dtiles .dt-cost .v, .dtiles .dt-tier .v{font-size:15px; margin:1px 0 2px;}
+  .dtiles .donut{flex-direction:row; align-items:center; justify-content:flex-start !important; gap:10px !important; margin-top:3px !important;}
+  .dtiles .donut .ring, .dtiles .dt-needs .donut .ring{width:46px; height:46px;}
+  .dtiles .donut .ring span, .dtiles .dt-needs .donut .ring span{width:32px; height:32px; font-size:13px;}
+  .dtiles .donut .lg{flex-direction:column; align-items:flex-start; white-space:normal; line-height:12px; gap:2px; font-size:9px;}
+  .dtiles .dt-actions .art, .dtiles .dt-score .art{margin-top:2px;}
+  .dtiles .cols4 .n{font-size:9px;} .dtiles .cols4 .l{font-size:8.5px;}
+  .dtiles .dt-tier .trow{margin-top:2px;}
+  .dtiles .dt-cost .spark{height:16px;}
+  .dtiles .tile .cap{font-size:8px; padding-top:2px;}
+}
+/* ---- THE CARDS (Javier, 17 December 2026) ---- */
+/* The titles as the header of one thin box that wraps them and the scrolling cards, a table wrap:
+   13px in dark ink (14px read too big on Javier's large screen), each left-aligned with its folders' text; the dividers stay in the title strip, so they never cut
+   the arrows between folders. The 6px on the right matches the rows', so the columns line up exactly. */
+.dheads{position:relative; padding:9px 6px 9px 12px; font-size:13px; letter-spacing:.07em; color:#16202c; font-weight:600;
+  background:#fbfcfd; border:1px solid var(--line2); border-radius:8px 8px 0 0;}
+.dheads > div{position:relative; padding-left:16px;}
+.dheads > div + div::before{content:""; position:absolute; left:-15px; top:-9px; bottom:-9px; border-left:1px solid var(--line2);}
+.dscroll{border:1px solid var(--line2); border-top:0; border-radius:0 0 8px 8px; padding:12px 6px 16px 12px;}
+/* More room inside the action folder, and no more than this. */
+.fact .fbody{padding:16px 18px 17px;}
+.fact .facct{margin-bottom:7px;}
+.fact .fh{margin-bottom:9px; line-height:1.4;}
+.fact .act{margin-bottom:5px;}
+.fact .to{margin-top:4px;}
+.fact .riskline{margin-top:10px;}
+.fact .status{margin-top:6px;}
+/* No action: 13px in the tile labels' grey, on the arrow's line, no folder. */
+.noact{font-size:13px; color:var(--muted); padding-top:34px;}
+/* The Actions hover: Sent when and Done when, label over text, the same shape whatever the names. */
+.hovcard .awhen{margin:9px 13px 0;}
+.hovcard .awhen span{display:block; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:2px;}
+.hovcard .awhen p{margin:0; font-size:12px; line-height:1.45; color:var(--ink);}
+.hovcard .awhen + ol.tline{margin-top:12px;}
+/* Cost: the week bars centred as a group, so weeks 1 to 3 do not sit at the left; from week 4 the strip is full. */
+.dtiles .dt-cost .spark{justify-content:center;}
+/* ---- THE QUARTER CLOSE: past week 13 the cards give way to one folder in two columns, the agent on the
+   left, the quarter's numbers on the right, a footer under both. ---- */
+.dheads[hidden], .dscroll[hidden], .dclose[hidden]{display:none !important;}
+/* Clear filters (Javier, 22 December 2026): the Comp Plan's link blue, at the right end of the headings line. */
+.clearf{color:#1f4e79; font-size:12px; letter-spacing:0; text-transform:none; font-weight:600; cursor:pointer; white-space:nowrap;}
+.clearf:hover{text-decoration:underline;}
+.clearf .n{color:var(--ink-soft); font-weight:400;}
+.dheads .clearf{margin-left:auto; margin-right:4px;}
+.clearf[hidden]{display:none;}
+.dclose{flex:1; min-height:0; overflow:auto; border:1px solid var(--line2); border-radius:8px; padding:14px 16px 16px;}
+.crec .fbody{padding:0;}
+.q2{display:grid; grid-template-columns:1fr 1fr;}
+.q2 section{padding:16px 20px 16px; min-width:0;}
+.q2 .qa{border-right:1px solid #e6d9bd;}
+.q2 .meta{margin-bottom:8px;}
+.rhead{font-size:20px; font-weight:700; color:#16202c; margin:2px 0 4px;}
+.q2 .rmove{font-size:13px; color:var(--ink); margin-bottom:10px;}
+.wbs{display:flex; gap:18px; margin:2px 0 12px;}
+.wb{display:flex; flex-direction:column; align-items:center; gap:3px;}
+.wv{font-size:11.5px; color:#8a93a0;} .wb.ch .wv{color:#16202c; font-size:12px;}
+.q2 .rwhy{font-size:12.5px; line-height:1.55; color:var(--ink); margin:0 0 4px;}
+.chead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.chead .ctitle{font-size:13px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; color:#16202c;}
+.chead .csub{font-size:11.5px; color:var(--muted); font-weight:400;}
+.q2 .chead.c2{margin-top:16px; padding-top:12px; border-top:1px dashed #e6d9bd;}
+.q2 .watch{font-size:12.5px; color:var(--ink); border-left:3px solid #c8881f; background:#fff8ea; padding:6px 10px; margin:7px 0; border-radius:0 6px 6px 0;}
+.q2 .crow{display:grid; grid-template-columns:1fr; gap:3px; margin:8px 0 10px;}
+.q2 .cl{font-size:12.5px; color:var(--ink);}
+.q2 .cb{height:12px; background:#f2e7cf; border-radius:3px;} .q2 .cb i{display:block; height:100%; border-radius:3px;}
+.q2 .cb i.good{background:#2f7d55;} .q2 .cb i.bad{background:#b4433b;}
+.q2 .cn{font-size:11.5px; color:var(--muted);} .q2 .cn b{color:#16202c; font-size:13px; margin-right:3px;}
+.q2 .cn .sep{color:#a89c84; margin:0 5px;}   /* not .dot: the Comp Plan's .dot is a coloured disc */
+.q2 .rings{margin-top:20px; display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+.q2 .rrow{display:flex; align-items:center; gap:12px; margin:4px 0;}
+.q2 .rrow.lostr{margin-top:-6px;}
+.q2 .rl{width:84px; white-space:nowrap; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600;}
+.q2 .dbrief{margin:0;}
+.q2 .bl > span.nolab{visibility:hidden;}
+.q2 .fnote{font-size:11px; color:var(--muted); max-width:170px; line-height:1.45;}
+.q2 table.bt{width:100%; border-collapse:collapse; font-size:12.5px; table-layout:fixed; margin-bottom:10px;}
+.q2 table.bt th{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; text-align:right; padding:4px 6px; font-weight:600;}
+.q2 table.bt th:first-child{text-align:left; text-transform:none; letter-spacing:0; font-size:11.5px; width:56%;}
+.q2 table.bt td{padding:5px 6px; border-top:1px solid #e6d9bd; text-align:right;} .q2 table.bt td:first-child{text-align:left; color:var(--ink);}
+.qf{grid-column:1 / span 2; display:grid; grid-template-columns:1fr 1fr; border-top:1px dashed #dccfb2;}
+.qf div{padding:10px 20px 12px; font-size:11.5px; color:var(--muted); line-height:1.5;}
+.qf div:first-child{border-right:1px solid #e6d9bd;}
+/* No paragraph ends on a single word (Javier, 17 December 2026): every paragraph on the page is balanced. */
+.dclose p, .q2 .watch, .verdict, .fbody p, .hovcard p{text-wrap:pretty;}
+/* The Week value never runs past its card: Quarter closed is the longest value. */
+.wcard .val{white-space:nowrap;}
+.wcard .wtop{gap:9px;} .wcard .wopts{gap:8px;}
+/* The close view: nothing in it is clickable, so no hand cursor; its note sits on one line when there is room. */
+.dclose, .dclose *{cursor:default;}
+.q2 .fnote{max-width:none;}
+/* ---- THE PHONE PAGE (Javier, 18 December 2026) ----
+   As in the Comp Plan (its mock.css): below 820px wide, or 500px tall, the dashboard and its layers do not show and
+   the phone page does; the page scrolls like an article. Its frame, type, laptop line and links are the Comp Plan's
+   phone page, copied; the cards are the dashboard's own folders, stacked down the page. */
+.phone{display:none;}
+/* Phone mode is a class on <html>, set in index.html's head from the same rule as the Comp Plan (below 820px wide or
+   500px tall), or by ?phone in the address. */
+html.as-phone .frame, html.as-phone .layer, html.as-phone .hovcard{display:none !important;}
+html.as-phone, html.as-phone body{height:auto; overflow:visible;}
+html.as-phone body{min-width:0; background:#fff;}
+html.as-phone .phone{display:block; max-width:34rem; margin:0 auto; padding:30px 16px 48px;
+font:400 16px/1.62 var(--ui, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); color:#14181f; -webkit-text-size-adjust:100%;}
+html.as-phone .phone header{margin-bottom:26px;}
+html.as-phone .phone h1{margin:0; font-size:23px; line-height:1.25; letter-spacing:-.01em;}
+html.as-phone .phone .by{margin:5px 0 0; font-size:15px; color:#6b7785;}
+html.as-phone .phone p{margin:0 0 18px; text-wrap:pretty;}
+html.as-phone .phone .laptop{margin:0 0 30px; padding:14px 16px; background:#f3f6f9; border-radius:8px; font-size:15px; line-height:1.55; color:#3d4854;}
+html.as-phone .phone h2{font-size:19px; margin:0 0 10px;}
+html.as-phone .phone .h2b{margin-top:40px;}
+html.as-phone .phone .step{display:flex; gap:12px; margin:22px 0 10px;}
+html.as-phone .phone .step h3{margin:2px 0 4px; font-size:16px;}
+html.as-phone .phone .step p{margin:0; font-size:15px; line-height:1.55; color:#2b323b;}
+html.as-phone .phone .sn{flex:none; width:26px; height:26px; border-radius:50%; background:#1f4e79; color:#fff; font-weight:700; font-size:13.5px;
+display:flex; align-items:center; justify-content:center; margin-top:1px;}
+html.as-phone .phone .card{margin:12px 0 0;}
+html.as-phone .phone .card .fold{width:100%;}
+html.as-phone .phone .card, html.as-phone .phone .card *{cursor:default;}
+html.as-phone .phone .card .more{cursor:pointer;}
+html.as-phone .phone .card .dbrief{flex-wrap:wrap;}
+html.as-phone .phone .card .plain{color:inherit; text-decoration:none;}
+html.as-phone .phone .varrow{display:flex; justify-content:center; height:30px; margin:6px 0 0;}
+html.as-phone .phone .varrow i{position:relative; width:1.5px; height:24px; background:#9aa6b2;}
+html.as-phone .phone .varrow i::after{content:""; position:absolute; left:-4px; bottom:-2px; border:5px solid transparent; border-top:6px solid #9aa6b2; border-bottom:0;}
+html.as-phone .phone .anim{border:1px solid #e7ecf1; border-radius:10px; padding:16px 16px 18px; margin:6px 0 24px; background:#fbfcfd;}
+html.as-phone .phone .lrow{display:flex; gap:12px; align-items:flex-start; margin:0 0 12px;
+opacity:0; transform:translateY(8px); transition:opacity .45s ease, transform .45s ease; transition-delay:calc(var(--i) * .45s);}
+html.as-phone .phone .anim.play .lrow{opacity:1; transform:none;}
+html.as-phone .phone .lb{flex:none; width:30px; height:30px; border-radius:50%; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px;}
+html.as-phone .phone .ln{display:flex; align-items:baseline; gap:8px;}
+html.as-phone .phone .ln b{font-size:15px;}
+html.as-phone .phone .lw{font-size:12.5px; color:#6b7785;}
+html.as-phone .phone .ly{font-size:14px; line-height:1.5; color:#2b323b;}
+html.as-phone .phone .endrings{justify-content:center; margin:16px auto 0; opacity:0; transition:opacity .4s ease;}
+html.as-phone .phone .anim.done .endrings{opacity:1;}
+html.as-phone .phone .links{display:flex; flex-direction:column; gap:11px; margin-top:34px; padding-top:24px; border-top:1px solid #e7ecf1;}
+html.as-phone .phone .links a{display:block; padding:13px 16px; border:1px solid #1f4e79; border-radius:7px; color:#1f4e79; text-decoration:none;
+font-weight:600; font-size:15.5px; text-align:center;}
+html.as-phone .phone .links a:first-child{background:#1f4e79; color:#fff;}
+@media (prefers-reduced-motion: reduce){ .phone .lrow, .phone .endrings{transition:none;} }
